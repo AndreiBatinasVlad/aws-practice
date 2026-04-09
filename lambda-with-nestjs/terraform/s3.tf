@@ -1,8 +1,8 @@
-# Run `npm run package:lambda` in ../lambda-server first (dist + production node_modules).
+# Run `npm run package:lambda` in ../lambda-server first (dist/main.js + production node_modules in dist/).
 data "archive_file" "lambda_bucket_server_zip" {
   type = "zip"
 
-  source_dir  = abspath("${path.module}/../lambda-server/lambda-package")
+  source_dir  = abspath("${path.module}/../lambda-server/dist")
   output_path = "${path.module}/lambda-server.zip"
 }
 

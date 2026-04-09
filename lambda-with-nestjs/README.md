@@ -7,8 +7,8 @@ NestJS runs behind **API Gateway HTTP API** (v2) as a single **Lambda** function
 | Path | Purpose |
 |------|---------|
 | `lambda-server/` | Nest app: `handler` in `src/main.ts`, Webpack via `nest-cli.json` + `webpack.config.js` |
-| `lambda-server/scripts/package-lambda.sh` | Builds deployable folder: `dist/main.js` + production `node_modules` |
-| `lambda-server/lambda-package/` | Generated bundle (gitignored); Terraform zips this |
+| `lambda-server/scripts/package-lambda.sh` | Runs Webpack build, then `npm ci --omit=dev` inside `dist/` |
+| `lambda-server/dist/` | After `package:lambda`: Webpack `main.js` + production `node_modules` (gitignored); Terraform zips this |
 | `terraform/` | S3 artifact bucket, Lambda, IAM, HTTP API routes |
 
 ## Prerequisites
@@ -69,7 +69,7 @@ Use **`nest build --tsc`** if you want a plain TypeScript compile without Webpac
 - **Webpack + Lambda:** the default Nest Webpack bundle is an IIFE that did not set the file’s `module.exports`, so **`main.handler` was undefined** in AWS. `webpack.config.js` sets `output.library.type: 'commonjs2'` so `require('main.js').handler` works.
 - **Local server vs Lambda:** Webpack rewrites `require.main === module` so it matches the bundle entry when Lambda loads the file, which used to run `listen(3000)` on cold start. `src/main.ts` only runs `bootstrapLocal()` when **`AWS_LAMBDA_FUNCTION_NAME` is unset** (local `node dist/main` / similar).
 - **Serverless Express:** use `import { configure } from '@codegenie/serverless-express'` (named export); a default import compiles to a broken `.default` at runtime for this CJS package.
-- **ZIP artifacts:** `terraform/lambda-server.zip` is produced by Terraform’s `archive_file` and is gitignored at the repo root; **`lambda-package/`** is also gitignored.
+- **ZIP artifacts:** `terraform/lambda-server.zip` is produced by Terraform’s `archive_file` and is gitignored at the repo root; **`lambda-server/dist/`** (with `node_modules` after packaging) is covered by the global **`dist/`** ignore.
 
 ## Troubleshooting
 

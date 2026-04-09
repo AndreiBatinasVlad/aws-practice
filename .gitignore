@@ -17,11 +17,39 @@ terraform.rc
 
 # Keep: .terraform.lock.hcl (commit for reproducible provider versions)
 
+# Logs (repo-wide)
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+
+# IDEs and editors (repo-wide)
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
 # Lambda deployment zips (Terraform archive_file output_path; rebuild via plan/apply)
 **/terraform/*.zip
 
-# TypeScript build output
-simple-lambda/lambda/dist/
+# Node / JS: build output, deps, test artifacts (any subdirectory)
+dist/
+node_modules/
+coverage/
+.nyc_output/
 
-# Nest Lambda bundle (dist + node_modules; recreated by npm run package:lambda)
-lambda-with-nestjs/lambda-server/lambda-package/
+# VS Code: ignore local cruft, allow shared config (any subdirectory)
+**/.vscode/*
+!**/.vscode/settings.json
+!**/.vscode/tasks.json
+!**/.vscode/launch.json
+!**/.vscode/extensions.json

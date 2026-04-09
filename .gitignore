@@ -1,0 +1,18 @@
+# Terraform — never commit provider cache (large binaries; breaks GitHub 100MB limit)
+.terraform/
+
+# Local state (use remote backend in real projects; avoids accidental secrets in git)
+*.tfstate
+*.tfstate.*
+
+# Crash / override
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Keep: .terraform.lock.hcl (commit for reproducible provider versions)

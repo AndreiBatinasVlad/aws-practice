@@ -12,6 +12,6 @@ export class AppController {
 
   @Post()
   createHello(): string {
-    return 'Hello created! AND UPDATED AGAIN!';
+    return 'Hello created...';
   }
 }

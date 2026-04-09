@@ -1,0 +1,17 @@
+{
+  "name": "lambda-func",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "author": "Batinas Andrei",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@types/aws-lambda": "^8.10.161"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

@@ -16,3 +16,12 @@ override.tf.json
 terraform.rc
 
 # Keep: .terraform.lock.hcl (commit for reproducible provider versions)
+
+# Lambda deployment zips (Terraform archive_file output_path; rebuild via plan/apply)
+**/terraform/*.zip
+
+# TypeScript build output
+simple-lambda/lambda/dist/
+
+# Nest Lambda bundle (dist + node_modules; recreated by npm run package:lambda)
+lambda-with-nestjs/lambda-server/lambda-package/
